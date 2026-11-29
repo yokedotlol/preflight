@@ -540,6 +540,7 @@ function privacyPage(): string {
   <p>Rate limiting uses an IP-derived counter in a Cloudflare Durable Object. These counters expire automatically after one hour and contain no personally identifiable information beyond a hashed IP key.</p>
   <p>Scan results are cached for one hour in Cloudflare KV, keyed by domain and scan type (full, cors, csp, headers, chain, cache). Cached data contains only publicly observable HTTP response data and derived analysis — no private information.</p>
   <p>TLS enrichment is performed by a Fly.io-hosted probe (yoke-probe.fly.dev). The probe receives only the target domain name — no client information is forwarded. Fly.io processes these requests subject to <a href="https://fly.io/legal/privacy/">Fly.io's privacy policy</a>. We do not store probe logs.</p>
+  <p>On a fresh scan, domain-intelligence signals are fetched from yoke.lol via a private service binding. Only the target domain is sent — no client information is forwarded.</p>
   <p>We log aggregate scan counts per day (no domain names, no IPs), retained 7 days for capacity planning.</p>
   <p><a href="mailto:hello@yoke.lol">hello@yoke.lol</a> for questions.</p>
   </div>`;
@@ -652,7 +653,7 @@ function apiDocsPage(): string {
   <p><a href="/openapi.json">OpenAPI 3.1 spec</a> · <a href="/.well-known/ai-catalog.json">AI catalog</a> — agent-friendly discovery.</p>
 
   <h3>Privacy</h3>
-  <p>No accounts, no tracking. Scan results are cached for one hour in Cloudflare KV, keyed by domain and scan type. Usage is logged only as aggregate scan counts per day (no domain names, no IPs), retained 7 days, and rate limiting keys on a hashed IP. TLS enrichment uses a Fly.io probe that receives only the target domain. Full policy: <a href="/privacy">Privacy</a>.</p>
+  <p>No accounts, no tracking. Scan results are cached for one hour in Cloudflare KV, keyed by domain and scan type. Usage is logged only as aggregate scan counts per day (no domain names, no IPs), retained 7 days, and rate limiting keys on a hashed IP. TLS enrichment uses a Fly.io probe that receives only the target domain, and domain signals may be fetched from yoke.lol via a private service binding, which receives only the target domain. Full policy: <a href="/privacy">Privacy</a>.</p>
 
   <h3>GET /{domain}</h3>
   <p>Full scan — security headers, CSP, CORS, redirect chain, cache behavior. Returns HTML for browsers, JSON for everything else.</p>
